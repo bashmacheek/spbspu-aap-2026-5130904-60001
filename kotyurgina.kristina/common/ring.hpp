@@ -1,15 +1,14 @@
-#ifndef BUBBLE_HPP
-#define BUBBLE_HPP
+#ifndef RING_HPP
+#define RING_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace kotyurgina
 {
-  class Bubble: public Shape
+  class Ring: public Shape
   {
   public:
-    Bubble(const point_t& circle_center, const point_t& pos, double radius);
-
+    Ring(const point_t& pos, double outer_radius, double inner_radius);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& new_pos) override;
@@ -17,8 +16,8 @@ namespace kotyurgina
     void scale(double factor) override;
 
   private:
-    double radius_;
-    point_t circle_center_;
+    double outer_radius_;
+    double inner_radius_;
     point_t pos_;
   };
 }
