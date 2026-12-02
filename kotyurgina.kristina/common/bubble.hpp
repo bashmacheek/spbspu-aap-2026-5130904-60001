@@ -1,14 +1,14 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef BUBBLE_HPP
+#define BUBBLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace kotyurgina
 {
-  class Rectangle: public Shape
+  class Bubble: public Shape
   {
   public:
-    Rectangle(const point_t& pos, double width, double height);
+    Bubble(const point_t& circle_center, const point_t& pos, double radius);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -17,7 +17,9 @@ namespace kotyurgina
     void scale(double factor) override;
 
   private:
-    rectangle_t rect_;
+    double radius_;
+    point_t circle_center_;
+    point_t pos_;
   };
 }
 
